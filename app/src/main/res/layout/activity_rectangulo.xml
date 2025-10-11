@@ -18,11 +18,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="120dp"
-            android:src="@mipmap/rectangulo" />
-
         <TextView
             android:id="@+id/txvTitulo"
             android:layout_width="match_parent"

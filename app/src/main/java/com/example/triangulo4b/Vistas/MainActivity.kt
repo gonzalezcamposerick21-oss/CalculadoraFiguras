@@ -1,86 +1,66 @@
-package com.example.triangulo4b.Vistas
+package com.example.triangulo4b
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Button
-import android.widget.EditText
-import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
+import android.widget.Spinner
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.example.triangulo4b.Contratos.ContratoTriangulo
-import com.example.triangulo4b.Presentadores.TrianguloPresentador
-import com.example.triangulo4b.R
+import com.example.triangulo4b.Vistas.Circulo_Activity
+import com.example.triangulo4b.Vistas.Rectangulo_Activity
+import com.example.triangulo4b.Vistas.Trapecio_Activity
+import com.example.triangulo4b.Vistas.Triangulo_Activity
 
-class MainActivity : AppCompatActivity(), ContratoTriangulo.Vista {
+class MainActivity : AppCompatActivity() {
 
-    //declaramos a txtres para poder usarlo
-    private lateinit var txvRes: TextView
-    //declaramos el presentador que vamos a ocupar en la vista
-    private lateinit var presentador: ContratoTriangulo.Presentador
-
-
+    private lateinit var spinnerFiguras: Spinner
+    private lateinit var btnCalcular: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        //inicializamos los componentes que vamos a utilizar
-        val txtl1=findViewById<EditText>(R.id.edtl1)
-        val txtl2=findViewById<EditText>(R.id.edtl2)
-        val txtl3=findViewById<EditText>(R.id.edtl3)
-        val btnArea=findViewById<Button>(R.id.btnArea)
-        val btnPerimetro=findViewById<Button>(R.id.btnPerimetro)
-        val btnTipo=findViewById<Button>(R.id.btnTipo)
-        txvRes=findViewById<TextView>(R.id.txvRes)
+        // Inicializar vistas
+        spinnerFiguras = findViewById(R.id.spinnerFiguras)
+        btnCalcular = findViewById(R.id.btnCalcular)
 
-        //inicializamos al presentador
-        presentador= TrianguloPresentador(this)
+        // Crear el array de opciones (4 figuras)
+        val figuras = arrayOf(
+            "Seleccione una figura",
+            "Triángulo",
+            "Rectángulo",
+            "Círculo",
+            "Trapecio"
+        )
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        // Crear y asignar el adaptador
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, figuras)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerFiguras.adapter = adapter
+
+        // Configurar el botón para navegar según la selección
+        btnCalcular.setOnClickListener {
+            val posicion = spinnerFiguras.selectedItemPosition
+
+            if (posicion == 0) {
+                // No ha seleccionado nada
+                android.widget.Toast.makeText(
+                    this,
+                    "Por favor selecciona una figura",
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+                return@setOnClickListener
+            }
+
+            val figuraSeleccionada = spinnerFiguras.selectedItem.toString()
+
+            // Usar Intent para navegar a cada Activity
+            when (figuraSeleccionada) {
+                "Triángulo" -> startActivity(Intent(this, Triangulo_Activity::class.java))
+                "Rectángulo" -> startActivity(Intent(this, Rectangulo_Activity::class.java))
+                "Círculo" -> startActivity(Intent(this, Circulo_Activity::class.java))
+                "Trapecio" -> startActivity(Intent(this, Trapecio_Activity::class.java))
+            }
         }
-
-        btnPerimetro.setOnClickListener {
-            val l1= txtl1.text.toString().toFloat()
-            val l2=txtl2.text.toString().toFloat()
-            val l3=txtl3.text.toString().toFloat()
-            presentador.perimetro(l1,l2,l3)
-        }
-
-        btnArea.setOnClickListener {
-            val l1= txtl1.text.toString().toFloat()
-            val l2=txtl2.text.toString().toFloat()
-            val l3=txtl3.text.toString().toFloat()
-            presentador.area(l1,l2,l3)
-        }
-
-        btnTipo.setOnClickListener {
-            val l1= txtl1.text.toString().toFloat()
-            val l2=txtl2.text.toString().toFloat()
-            val l3=txtl3.text.toString().toFloat()
-            presentador.tipo(l1,l2,l3)
-        }
-
     }
-
-    override fun showArea(area: Float) {
-        txvRes.text="El area es : ${area}"
-    }
-
-    override fun showPerimetro(perimetro: Float) {
-        txvRes.text="El perimetro es : ${perimetro}"
-    }
-
-    override fun showTipo(tipo: String) {
-        txvRes.text="El triangulo es ${tipo}"
-    }
-
-    override fun showError(msg: String) {
-        txvRes.text=msg
-    }
-
 }

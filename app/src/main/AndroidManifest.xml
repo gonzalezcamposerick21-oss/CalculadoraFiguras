@@ -12,41 +12,42 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Triangulo4B">
 
+        <!-- MainActivity como punto de entrada LAUNCHER -->
         <activity
-            android:name=".Vistas.Menu_Activity"
+            android:name=".MainActivity"
             android:exported="true"
-            android:label="Menú Principal">
+            android:label="Central de Navegación">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <!-- Activities de cada figura -->
         <activity
-            android:name=".Vistas.MainActivity"
+            android:name=".Vistas.Triangulo_Activity"
             android:exported="false"
             android:label="Calculadora de Triángulos"
-            android:parentActivityName=".Vistas.Menu_Activity" />
+            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".Vistas.Rectangulo_Activity"
             android:exported="false"
             android:label="Calculadora de Rectángulos"
-            android:parentActivityName=".Vistas.Menu_Activity" />
+            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".Vistas.Circulo_Activity"
             android:exported="false"
             android:label="Calculadora de Círculos"
-            android:parentActivityName=".Vistas.Menu_Activity" />
+            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".Vistas.Trapecio_Activity"
             android:exported="false"
             android:label="Calculadora de Trapecios"
-            android:parentActivityName=".Vistas.Menu_Activity" />
+            android:parentActivityName=".MainActivity" />
 
     </application>
-
 
 </manifest>
